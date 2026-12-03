@@ -3116,6 +3116,7 @@
           del.addEventListener('click', () => {
             state.memos = state.memos.filter(x => x.id !== m.id);
             saveState();
+            renderMemoTabs();
             renderMemos();
           });
 
@@ -3704,6 +3705,7 @@
               if (!text) return;
               state.memos.unshift({ id: `m_${Date.now()}`, memberId, text });
               saveState();
+              renderMemoTabs();
               renderMemos();
               closeModal();
             }
