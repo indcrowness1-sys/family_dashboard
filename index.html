@@ -689,6 +689,246 @@
       background: #DCFCE7;
     }
 
+    /* 주간 미션 통계 요약 바 (아이별 달성률·별) */
+    .mission-week-bar {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+      margin-bottom: 6px;
+      flex-shrink: 0;
+    }
+
+    .week-stat {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1.5px solid #E2E8F0;
+      background: #F8FAFC;
+      font-family: inherit;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .week-stat:hover {
+      border-color: #7DD3FC;
+      background: #F0F9FF;
+    }
+
+    .week-stat:active { transform: scale(0.985); }
+
+    .week-stat-name {
+      font-size: 0.76rem;
+      font-weight: 900;
+      color: var(--child-color, #1E293B);
+      white-space: nowrap;
+      max-width: 42%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .week-stat-bar {
+      flex: 1;
+      min-width: 20px;
+      height: 7px;
+      border-radius: 999px;
+      background: #E2E8F0;
+      overflow: hidden;
+    }
+
+    .week-stat-bar > i {
+      display: block;
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #34D399 0%, #16A34A 100%);
+      transition: width 0.3s ease;
+    }
+
+    .week-stat-pct {
+      font-size: 0.74rem;
+      font-weight: 900;
+      color: #15803D;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .week-stat-stars {
+      font-size: 0.72rem;
+      font-weight: 900;
+      color: #B45309;
+      background: #FEF3C7;
+      border-radius: 999px;
+      padding: 1px 6px;
+      white-space: nowrap;
+    }
+
+    /* 주간 통계 상세 모달 */
+    .week-summary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .week-summary-tile {
+      background: #F8FAFC;
+      border: 1.5px solid #E2E8F0;
+      border-radius: 14px;
+      padding: 8px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      text-align: center;
+    }
+
+    .week-summary-tile .wst-k {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+
+    .week-summary-tile .wst-v {
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: #0F2942;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .week-summary-tile .wst-d {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+
+    .week-day-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .week-day-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 9px;
+      border-radius: 12px;
+      border: 1.5px solid #E2E8F0;
+      background: #FFFFFF;
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+
+    .week-day-row.today {
+      border-color: #FBBF24;
+      background: #FFFBEB;
+    }
+
+    .week-day-row.future {
+      opacity: 0.55;
+      background: #F8FAFC;
+    }
+
+    .week-day-row .wdr-name {
+      min-width: 2.4em;
+      font-weight: 900;
+      color: #1E3A5F;
+    }
+
+    .week-day-row .wdr-bar {
+      flex: 1;
+      height: 7px;
+      border-radius: 999px;
+      background: #E2E8F0;
+      overflow: hidden;
+    }
+
+    .week-day-row .wdr-bar > i {
+      display: block;
+      height: 100%;
+      border-radius: 999px;
+      background: #22C55E;
+    }
+
+    .week-day-row .wdr-stat {
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+
+    /* 아이 이름·아이콘 설정 */
+    .mission-profile-box {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      padding: 10px;
+      border: 1.5px solid #E2E8F0;
+      border-radius: 14px;
+      background: #F8FAFC;
+    }
+
+    .mission-profile-avatar {
+      width: 54px;
+      height: 54px;
+      border-radius: 16px;
+      border: 2px solid rgba(0, 0, 0, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.9rem;
+      flex-shrink: 0;
+    }
+
+    .mission-profile-fields {
+      flex: 1;
+      min-width: 220px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .mission-avatar-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .mission-avatar-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      border: 1.5px solid #E2E8F0;
+      background: #FFFFFF;
+      font-size: 1rem;
+      line-height: 1;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .mission-avatar-btn.selected {
+      border-color: #2589D8;
+      background: #E0F2FE;
+      box-shadow: 0 0 0 2px rgba(37, 137, 216, 0.18);
+    }
+
+    .mission-color-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 0 0 1.5px #CBD5E1;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .mission-color-btn.selected {
+      box-shadow: 0 0 0 2.5px #2589D8;
+    }
+
     .mission-list {
       flex: 1;
       min-height: 0;
@@ -1624,6 +1864,7 @@
             <h2 class="widget-title">🎯 오늘의 미션 <span id="missionHomeDate" class="mission-home-date"></span></h2>
             <button type="button" class="small-btn primary" id="openMissionSettingsBtn">⚙️ 미션 설정</button>
           </div>
+          <div class="mission-week-bar" id="missionWeekBar"></div>
           <div class="mission-home-grid" id="missionHomeGrid"></div>
         </div>
 
@@ -2558,6 +2799,7 @@
       // 8. 🎯 유준·서영 오늘의 미션 (홈 대시보드 + ⚙️ 설정)
       // =========================================================
       let missionSettingsChildId = '';
+      let missionSettingsNotice = '';
       let lastMissionDateKey = '';
 
       function getMissionBoard() {
@@ -2593,6 +2835,195 @@
         if (days.length === 2 && days.includes(0) && days.includes(6)) return '주말';
         if (days.length === 0) return '요일 미지정';
         return days.map(d => WEEKDAYS_SHORT[d]).join('·');
+      }
+
+      // ---- 주간(월~일) 미션 리포트: 달성률·별(★) ----
+      const MISSION_WEEK_START_DOW = 1; // 1 = 월요일 시작
+
+      function getMissionWeekRange(base) {
+        const now = base || new Date();
+        const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        const offset = (today.getDay() - MISSION_WEEK_START_DOW + 7) % 7;
+        const start = addDays(today, -offset);
+        return { start, end: addDays(start, 6) };
+      }
+
+      function computeMissionWeekStats(childId, base) {
+        const now = base || new Date();
+        const todayKey = formatDateKey(now);
+        const board = getMissionBoard();
+        const items = board.items.filter(it => it.childId === childId);
+        const range = getMissionWeekRange(now);
+        let planned = 0;
+        let done = 0;
+        let perfectDays = 0;
+        const days = [];
+        for (let i = 0; i < 7; i++) {
+          const d = addDays(range.start, i);
+          const key = formatDateKey(d);
+          const dow = d.getDay();
+          const dayItems = items.filter(it => missionAppliesOn(it, key, dow));
+          const checks = getMissionCheckSet(key, childId);
+          const doneCount = dayItems.filter(it => checks.has(it.id)).length;
+          const isFuture = key > todayKey;
+          if (!isFuture) {
+            planned += dayItems.length;
+            done += doneCount;
+            if (dayItems.length > 0 && doneCount === dayItems.length) perfectDays += 1;
+          }
+          days.push({ key, dow, total: dayItems.length, done: doneCount, isFuture, isToday: key === todayKey });
+        }
+        return {
+          childId,
+          startKey: formatDateKey(range.start),
+          endKey: formatDateKey(range.end),
+          planned,
+          done,
+          stars: done, // 완료한 미션 1개 = 별 1개
+          perfectDays,
+          pct: planned > 0 ? Math.round((done / planned) * 100) : 0,
+          days
+        };
+      }
+
+      function renderMissionWeekBar() {
+        const bar = document.getElementById('missionWeekBar');
+        if (!bar) return;
+        const board = getMissionBoard();
+        bar.innerHTML = '';
+        board.children.forEach(child => {
+          const stats = computeMissionWeekStats(child.id);
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'week-stat';
+          btn.style.setProperty('--child-color', child.color || '#1E293B');
+          btn.title = `${child.name} 이번 주 ${stats.done}/${stats.planned} 완료 · 자세히 보기`;
+
+          const nameEl = document.createElement('span');
+          nameEl.className = 'week-stat-name';
+          nameEl.textContent = `${child.icon || '🧒'} ${child.name}`;
+
+          const track = document.createElement('span');
+          track.className = 'week-stat-bar';
+          const fill = document.createElement('i');
+          fill.style.width = `${Math.max(0, Math.min(100, stats.pct))}%`;
+          if (stats.planned === 0) fill.style.background = '#CBD5E1';
+          track.appendChild(fill);
+
+          const pct = document.createElement('span');
+          pct.className = 'week-stat-pct';
+          pct.textContent = stats.planned === 0 ? '—' : `${stats.pct}%`;
+
+          const stars = document.createElement('span');
+          stars.className = 'week-stat-stars';
+          stars.textContent = `★ ${stats.stars}`;
+
+          btn.appendChild(nameEl);
+          btn.appendChild(track);
+          btn.appendChild(pct);
+          btn.appendChild(stars);
+          btn.addEventListener('click', () => openMissionWeekStatsModal(child.id));
+          bar.appendChild(btn);
+        });
+      }
+
+      function openMissionWeekStatsModal(childId) {
+        const board = getMissionBoard();
+        const child = board.children.find(c => c.id === childId) || board.children[0];
+        if (!child) return;
+        const stats = computeMissionWeekStats(child.id);
+
+        const wrap = document.createElement('div');
+        wrap.style.cssText = 'display:flex;flex-direction:column;gap:12px;';
+
+        const head = document.createElement('div');
+        head.style.cssText = 'display:flex;align-items:center;gap:8px;flex-wrap:wrap;';
+        const avatar = document.createElement('div');
+        avatar.className = 'mission-profile-avatar';
+        avatar.style.cssText = 'width:44px;height:44px;font-size:1.5rem;';
+        avatar.style.background = child.bg || '#E2E8F0';
+        avatar.style.color = child.color || '#1E293B';
+        avatar.textContent = child.icon || '🧒';
+        const headTxt = document.createElement('div');
+        headTxt.style.cssText = 'display:flex;flex-direction:column;';
+        const headName = document.createElement('div');
+        headName.style.cssText = 'font-size:1rem;font-weight:900;';
+        headName.style.color = child.color || '#1E293B';
+        headName.textContent = `${child.name} 이번 주 기록`;
+        const headRange = document.createElement('div');
+        headRange.style.cssText = 'font-size:0.76rem;font-weight:700;color:#64748B;';
+        headRange.textContent = `${stats.startKey.replace(/-/g, '.')} ~ ${stats.endKey.replace(/-/g, '.')} · 오늘까지 예정된 미션 기준`;
+        headTxt.appendChild(headName);
+        headTxt.appendChild(headRange);
+        head.appendChild(avatar);
+        head.appendChild(headTxt);
+        wrap.appendChild(head);
+
+        const summary = document.createElement('div');
+        summary.className = 'week-summary-grid';
+        [
+          { k: '이번 주 달성률', v: stats.planned === 0 ? '—' : `${stats.pct}%`, d: `${stats.done} / ${stats.planned} 완료` },
+          { k: '모은 별', v: `★ ${stats.stars}`, d: '미션 1개 = 별 1개' },
+          { k: '모두 완료한 날', v: `${stats.perfectDays}일`, d: '오늘까지' }
+        ].forEach(t => {
+          const tile = document.createElement('div');
+          tile.className = 'week-summary-tile';
+          const k = document.createElement('span');
+          k.className = 'wst-k';
+          k.textContent = t.k;
+          const v = document.createElement('span');
+          v.className = 'wst-v';
+          v.textContent = t.v;
+          const d = document.createElement('span');
+          d.className = 'wst-d';
+          d.textContent = t.d;
+          tile.appendChild(k);
+          tile.appendChild(v);
+          tile.appendChild(d);
+          summary.appendChild(tile);
+        });
+        wrap.appendChild(summary);
+
+        const list = document.createElement('div');
+        list.className = 'week-day-list';
+        stats.days.forEach(day => {
+          const row = document.createElement('div');
+          row.className = 'week-day-row' + (day.isToday ? ' today' : '') + (day.isFuture ? ' future' : '');
+
+          const nameEl = document.createElement('span');
+          nameEl.className = 'wdr-name';
+          nameEl.textContent = `${WEEKDAYS_SHORT[day.dow]} ${Number(day.key.slice(5, 7))}/${Number(day.key.slice(8, 10))}`;
+
+          const bar = document.createElement('span');
+          bar.className = 'wdr-bar';
+          const fill = document.createElement('i');
+          const ratio = day.total > 0 ? Math.round((day.done / day.total) * 100) : 0;
+          fill.style.width = `${day.isFuture ? 0 : ratio}%`;
+          if (day.total > 0 && day.done === day.total) fill.style.background = '#16A34A';
+          bar.appendChild(fill);
+
+          const stat = document.createElement('span');
+          stat.className = 'wdr-stat';
+          if (day.total === 0) stat.textContent = '미션 없음';
+          else if (day.isFuture) stat.textContent = `예정 ${day.total}개`;
+          else stat.textContent = `${day.done}/${day.total} 완료${day.done === day.total ? ' 🎉' : ''}`;
+
+          row.appendChild(nameEl);
+          row.appendChild(bar);
+          row.appendChild(stat);
+          list.appendChild(row);
+        });
+        wrap.appendChild(list);
+
+        const tip = document.createElement('div');
+        tip.style.cssText = 'font-size:0.76rem;font-weight:700;color:#64748B;line-height:1.45;';
+        tip.textContent = '이번 주(월~일) 중 오늘까지 예정된 미션을 기준으로 계산해요. 미션을 하나 완료할 때마다 별 ★ 1개가 쌓이고, 그날 미션을 모두 마치면 그날은 “모두 완료한 날”로 기록됩니다. 기록은 날짜별로 저장되어 기기를 바꿔도 그대로 이어져요.';
+        wrap.appendChild(tip);
+
+        openModalCustom(`📊 ${child.name} 주간 미션 리포트`, wrap, [
+          { label: '⚙️ 미션 설정', onClick: () => { missionSettingsChildId = child.id; renderMissionSettingsView(); } },
+          { label: '닫기', onClick: closeModal }
+        ], { wide: true });
       }
 
       function pruneMissionChecks() {
@@ -2705,6 +3136,8 @@
           panel.appendChild(list);
           grid.appendChild(panel);
         });
+
+        renderMissionWeekBar();
       }
 
       function openMissionSettingsModal() {
@@ -2740,9 +3173,18 @@
         });
         wrap.appendChild(tabs);
 
+        if (child) wrap.appendChild(buildMissionProfileBox(child));
+
         const hint = document.createElement('div');
         hint.style.cssText = 'font-size:0.78rem;font-weight:700;color:#64748B;line-height:1.4;';
-        hint.textContent = '주간 반복 미션은 정한 요일에, 특별 미션은 주말이나 지정한 날짜에만 홈 화면에 나타나요. 바꾸면 바로 저장되어 다른 기기에도 반영됩니다.';
+        if (missionSettingsNotice) {
+          hint.style.color = '#15803D';
+          hint.style.fontWeight = '900';
+          hint.textContent = missionSettingsNotice;
+          missionSettingsNotice = '';
+        } else {
+          hint.textContent = '아이 이름·아이콘은 위에서 바꾸면 홈 화면에 바로 반영돼요. 주간 반복 미션은 정한 요일에, 특별 미션은 주말이나 지정한 날짜에만 보여요. 바꾸면 바로 저장되어 다른 기기에도 반영됩니다.';
+        }
         wrap.appendChild(hint);
 
         const childItems = board.items.filter(i => i.childId === missionSettingsChildId);
@@ -2752,6 +3194,125 @@
         openModalCustom(`⚙️ ${child ? child.name : ''} 미션 설정`, wrap, [
           { label: '닫기', onClick: closeModal }
         ], { wide: true });
+      }
+
+      function buildMissionProfileBox(child) {
+        const draft = {
+          name: child.name || '아이',
+          icon: child.icon || '🧒',
+          bg: child.bg || '#E2E8F0',
+          color: child.color || '#1E293B'
+        };
+
+        const box = document.createElement('div');
+        box.className = 'mission-profile-box';
+
+        const avatar = document.createElement('div');
+        avatar.className = 'mission-profile-avatar';
+        avatar.style.background = draft.bg;
+        avatar.style.color = draft.color;
+        avatar.textContent = draft.icon;
+        box.appendChild(avatar);
+
+        const fields = document.createElement('div');
+        fields.className = 'mission-profile-fields';
+
+        const nameLbl = document.createElement('div');
+        nameLbl.className = 'mission-form-label';
+        nameLbl.textContent = '아이 이름';
+        const nameRow = document.createElement('div');
+        nameRow.className = 'mission-form-row';
+        const nameInput = document.createElement('input');
+        nameInput.className = 'modal-input';
+        nameInput.type = 'text';
+        nameInput.maxLength = 8;
+        nameInput.value = draft.name;
+        nameInput.placeholder = '아이 이름 (예: 유준)';
+        nameInput.style.flex = '1';
+        nameInput.style.minWidth = '140px';
+        nameInput.addEventListener('input', () => { draft.name = nameInput.value; });
+        nameRow.appendChild(nameInput);
+        fields.appendChild(nameLbl);
+        fields.appendChild(nameRow);
+
+        const iconLbl = document.createElement('div');
+        iconLbl.className = 'mission-form-label';
+        iconLbl.textContent = '아이 아이콘';
+        fields.appendChild(iconLbl);
+
+        const iconGrid = document.createElement('div');
+        iconGrid.className = 'mission-avatar-grid';
+        const iconBtns = [];
+        MEMBER_ICON_PRESETS.forEach(ic => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'mission-avatar-btn' + (draft.icon === ic ? ' selected' : '');
+          b.textContent = ic;
+          b.addEventListener('click', () => {
+            draft.icon = ic;
+            avatar.textContent = ic;
+            iconBtns.forEach(x => x.el.classList.toggle('selected', x.icon === ic));
+          });
+          iconBtns.push({ el: b, icon: ic });
+          iconGrid.appendChild(b);
+        });
+        fields.appendChild(iconGrid);
+
+        const colorLbl = document.createElement('div');
+        colorLbl.className = 'mission-form-label';
+        colorLbl.textContent = '이름 색상';
+        fields.appendChild(colorLbl);
+
+        const colorRow = document.createElement('div');
+        colorRow.className = 'mission-form-row';
+        const colorBtns = [];
+        COLOR_PALETTES.forEach(pal => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'mission-color-btn' + (draft.color === pal.color ? ' selected' : '');
+          b.style.background = pal.bg;
+          b.title = pal.label;
+          b.addEventListener('click', () => {
+            draft.bg = pal.bg;
+            draft.color = pal.color;
+            avatar.style.background = pal.bg;
+            avatar.style.color = pal.color;
+            colorBtns.forEach(x => x.el.classList.toggle('selected', x.color === pal.color));
+          });
+          colorBtns.push({ el: b, color: pal.color });
+          colorRow.appendChild(b);
+        });
+        fields.appendChild(colorRow);
+
+        const saveRow = document.createElement('div');
+        saveRow.className = 'mission-form-row';
+        const saveBtn = document.createElement('button');
+        saveBtn.type = 'button';
+        saveBtn.className = 'small-btn primary';
+        saveBtn.textContent = '💾 이름·아이콘 저장';
+        const warn = document.createElement('span');
+        warn.style.cssText = 'font-size:0.78rem;font-weight:800;color:#DC2626;';
+        saveBtn.addEventListener('click', () => {
+          const name = String(draft.name || '').trim();
+          if (!name) {
+            warn.textContent = '아이 이름을 입력해 주세요.';
+            return;
+          }
+          child.name = name.slice(0, 8);
+          child.icon = draft.icon || '🧒';
+          child.bg = draft.bg;
+          child.color = draft.color;
+          saveState();
+          renderHomeMissions();
+          missionSettingsNotice = `✅ ${child.name} 이름·아이콘을 저장했어요. 홈 화면과 다른 기기에도 바로 반영됩니다.`;
+          renderMissionSettingsView();
+        });
+        saveRow.appendChild(saveBtn);
+        saveRow.appendChild(warn);
+        fields.appendChild(saveRow);
+
+        box.appendChild(fields);
+        return box;
       }
 
       function buildMissionSettingsGroup(title, items, kind) {
