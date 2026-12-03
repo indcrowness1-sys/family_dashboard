@@ -938,6 +938,25 @@
       box-shadow: 0 0 0 2.5px #2589D8;
     }
 
+    /* 폰처럼 좁은 화면: 헤더 줄바꿈 + 미션 요약 바·카드 1열로 */
+    @media (max-width: 640px) {
+      .mission-home-card .widget-header {
+        flex-wrap: wrap;
+      }
+      .mission-home-card .widget-title {
+        white-space: normal;
+      }
+      .mission-week-bar {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .week-stat-name {
+        max-width: 55%;
+      }
+      .mission-home-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
     .mission-list {
       flex: 1;
       min-height: 0;
