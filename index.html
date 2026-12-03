@@ -541,6 +541,11 @@
       padding: 9px 11px;
     }
 
+    /* 세로가 넉넉한 화면(태블릿 가로 등)에서는 메모를 2~3줄 더 보여줌 */
+    @media (min-height: 860px) {
+      .memo-card { max-height: 192px; }
+    }
+
     .memo-member-tabs {
       display: flex;
       flex-wrap: wrap;
