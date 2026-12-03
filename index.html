@@ -554,6 +554,10 @@
       flex-shrink: 0;
     }
 
+    .memo-card .memo-member-tabs { gap: 4px; margin-bottom: 5px; }
+    .memo-card .memo-member-tabs .member-chip { padding: 1px 7px; font-size: 0.7rem; }
+    .memo-card .memo-empty { padding: 6px 8px; font-size: 0.82rem; }
+
     .memo-list {
       flex: 1;
       min-height: 0;
@@ -3060,6 +3064,8 @@
       function renderMemoTabs() {
         const tabs = document.getElementById('memoMemberTabs');
         tabs.innerHTML = '';
+        // 메모가 없을 때는 필터 탭을 숨겨 컴팩트한 메모 칸을 유지한다.
+        tabs.style.display = state.memos.length === 0 ? 'none' : 'flex';
         const list = [getMemberMeta('all'), ...state.members];
         list.forEach(m => {
           const btn = document.createElement('button');
@@ -3085,7 +3091,7 @@
         if (filtered.length === 0) {
           const empty = document.createElement('div');
           empty.className = 'memo-empty';
-          empty.textContent = '눌러서 가족 구성원별 메모를 남겨보세요 💌';
+          empty.textContent = '눌러서 가족 메모를 남겨보세요 💌';
           empty.addEventListener('click', openMemoModal);
           list.appendChild(empty);
           return;
