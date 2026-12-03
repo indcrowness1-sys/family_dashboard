@@ -194,10 +194,16 @@
       color: #166534;
     }
 
-    /* 좁은 태블릿 가로(≤1400px)에서는 유틸 버튼을 한 단계 작게 */
+    /* 좁은 태블릿 가로(≤1400px)에서는 유틸 버튼·날씨 패널을 한 단계 작게 */
     @media (max-width: 1400px) {
       .util-pills { gap: 4px; }
       .util-btn { padding: 2px 6px; font-size: 0.68rem; gap: 3px; }
+      .current-weather-block { padding: 6px 9px; gap: 6px; }
+      .cw-icon { width: 40px; height: 40px; }
+      .cw-temp { font-size: 1.55rem; }
+      .cw-loc, .cw-minmax { font-size: 0.72rem; }
+      .cw-metrics { font-size: 0.66rem; gap: 3px 4px; }
+      .metric-pill { padding: 2px 5px; }
     }
 
     /* 중앙: 현재 날씨 + 대기 정보 */
