@@ -462,10 +462,10 @@
       cursor: pointer;
     }
 
-    /* 우측 컬럼: 1) 우리 가족 지금 어디에? (큰 아이콘) + 2) 구성원별 가족 메모 */
+    /* 우측 컬럼: 1) 우리 가족 지금 어디에? 2) 유준·서영 오늘의 미션 3) 구성원별 가족 메모(컴팩트) */
     .right-column {
       display: grid;
-      grid-template-rows: auto 1fr;
+      grid-template-rows: auto minmax(0, 1fr) auto;
       gap: 10px;
       min-height: 0;
     }
@@ -531,6 +531,7 @@
     .memo-card {
       border-color: #FBCFE8;
       background: linear-gradient(180deg, #FFFFFF 0%, #FFF9FB 100%);
+      max-height: 158px;
     }
 
     .memo-member-tabs {
@@ -596,6 +597,294 @@
       border-radius: 14px;
       padding: 14px;
       cursor: pointer;
+    }
+
+    /* =========================================================
+       🎯 홈 대시보드 오늘의 미션 (유준·서영)
+    ========================================================= */
+    .mission-home-card {
+      border-color: #A7F3D0;
+      background: linear-gradient(180deg, #FFFFFF 0%, #F6FFFB 100%);
+    }
+
+    .mission-home-date {
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+
+    .mission-home-grid {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .mission-child-panel {
+      --child-color: #B45309;
+      background: #FFFFFF;
+      border: 2px solid #E2E8F0;
+      border-radius: 14px;
+      padding: 6px 7px;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+
+    .mission-child-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 5px;
+      padding-bottom: 4px;
+      margin-bottom: 4px;
+      border-bottom: 1.5px dashed #E2E8F0;
+      flex-shrink: 0;
+    }
+
+    .mission-child-name {
+      font-size: 0.86rem;
+      font-weight: 900;
+      color: var(--child-color);
+      white-space: nowrap;
+    }
+
+    .mission-child-stat {
+      font-size: 0.7rem;
+      font-weight: 900;
+      color: #B45309;
+      background: #FEF3C7;
+      border-radius: 999px;
+      padding: 1px 7px;
+      white-space: nowrap;
+    }
+
+    .mission-child-stat.complete {
+      color: #15803D;
+      background: #DCFCE7;
+    }
+
+    .mission-list {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .mission-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      width: 100%;
+      padding: 2px 6px;
+      border-radius: 10px;
+      border: 1.5px solid #E2E8F0;
+      background: #FFFFFF;
+      font-family: inherit;
+      text-align: left;
+      cursor: pointer;
+      flex-shrink: 0;
+      min-height: 30px;
+    }
+
+    .mission-row:active { transform: scale(0.985); }
+
+    .mission-row .m-check {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2px solid #CBD5E1;
+      background: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.72rem;
+      font-weight: 900;
+      color: #FFFFFF;
+      flex-shrink: 0;
+    }
+
+    .mission-row .m-body {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-width: 0;
+      flex: 1;
+      line-height: 1.12;
+    }
+
+    .mission-row .m-title {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--ink-dark);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .mission-row .m-detail {
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .mission-row .m-special {
+      font-size: 0.6rem;
+      font-weight: 900;
+      color: #7C3AED;
+      background: #EDE9FE;
+      border-radius: 999px;
+      padding: 1px 5px;
+      flex-shrink: 0;
+    }
+
+    .mission-row.done {
+      background: #F0FDF4;
+      border-color: #86EFAC;
+    }
+
+    .mission-row.done .m-check {
+      background: #22C55E;
+      border-color: #22C55E;
+    }
+
+    .mission-row.done .m-title {
+      color: #94A3B8;
+      text-decoration: line-through;
+    }
+
+    .mission-empty {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      text-align: center;
+      padding: 12px 4px;
+    }
+
+    /* 미션 설정 모달 */
+    .modal-box.wide { max-width: 760px; }
+
+    .mission-child-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+
+    .mission-tab-btn {
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 2px solid #E2E8F0;
+      background: #FFFFFF;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .mission-tab-btn.active {
+      border-color: #2589D8;
+      background: #E0F2FE;
+      color: #1D4ED8;
+    }
+
+    .mission-settings-group { display: flex; flex-direction: column; gap: 6px; }
+
+    .mission-settings-group-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .mission-settings-group-title {
+      font-size: 0.86rem;
+      font-weight: 900;
+      color: var(--ink-dark);
+    }
+
+    .mission-edit-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border: 1.5px solid #E2E8F0;
+      border-radius: 12px;
+      padding: 6px 8px;
+      background: #F8FAFC;
+    }
+
+    .mission-edit-main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+
+    .mission-edit-title {
+      font-size: 0.88rem;
+      font-weight: 800;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .mission-edit-meta {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+
+    .mission-form-label {
+      font-size: 0.8rem;
+      font-weight: 900;
+      color: var(--ink-dark);
+    }
+
+    .mission-form-row { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+
+    .mission-seg-btn {
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1.5px solid #CBD5E1;
+      background: #FFFFFF;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .mission-seg-btn.active {
+      border-color: #2589D8;
+      background: #E0F2FE;
+      color: #1D4ED8;
+    }
+
+    .mission-day-chip {
+      width: 36px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1.5px solid #CBD5E1;
+      background: #FFFFFF;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .mission-day-chip.active {
+      border-color: #22C55E;
+      background: #DCFCE7;
+      color: #15803D;
+    }
+
+    .mission-icon-preview {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      border: 1.5px solid #E2E8F0;
+      background: #FFFDF5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      flex-shrink: 0;
     }
 
     /* 상태 선택 빅 아이콘 버튼 그리드 */
@@ -796,6 +1085,7 @@
     body.memo-widget-mode .top-banner,
     body.memo-widget-mode .main-grid > section:first-child,
     body.memo-widget-mode .status-card,
+    body.memo-widget-mode .mission-home-card,
     body.memo-widget-mode .night-overlay {
       display: none !important;
     }
@@ -1288,7 +1578,7 @@
         <div class="cal-grid" id="calGrid"></div>
       </section>
 
-      <!-- 우측: 우리 가족 지금 어디에? + 구성원별 가족 메모 -->
+      <!-- 우측: 우리 가족 지금 어디에? + 유준·서영 미션 + 구성원별 가족 메모 -->
       <section class="right-column">
         <!-- 1) 우리 가족 지금 어디에? (구성원 터치 -> 큰 아이콘 상태 선택) -->
         <div class="widget-card status-card">
@@ -1299,7 +1589,16 @@
           <div class="family-status-grid" id="familyStatusGrid"></div>
         </div>
 
-        <!-- 2) 구성원별 가족 메모 -->
+        <!-- 2) 유준 · 서영 오늘의 미션 (주간 반복 + 특별 미션) -->
+        <div class="widget-card mission-home-card">
+          <div class="widget-header">
+            <h2 class="widget-title">🎯 오늘의 미션 <span id="missionHomeDate" class="mission-home-date"></span></h2>
+            <button type="button" class="small-btn primary" id="openMissionSettingsBtn">⚙️ 미션 설정</button>
+          </div>
+          <div class="mission-home-grid" id="missionHomeGrid"></div>
+        </div>
+
+        <!-- 3) 구성원별 가족 메모 (컴팩트) -->
         <div class="widget-card memo-card">
           <div class="widget-header">
             <h2 class="widget-title">💌 가족 메모</h2>
@@ -1586,6 +1885,61 @@
       ];
 
       // =========================================================
+      // 1-B. 🎯 유준·서영 미션 기본값 (Firestore에 미션 데이터가 없을 때만 seed)
+      // =========================================================
+      const DEFAULT_MISSION_BOARD = {
+        version: 1,
+        children: [
+          { id: 'yujun', name: '유준', icon: '👦', bg: '#FEF3C7', color: '#B45309' },
+          { id: 'seoyeong', name: '서영', icon: '👧', bg: '#FCE7F3', color: '#BE185D' }
+        ],
+        items: [
+          { id: 'mi_y1', childId: 'yujun', icon: '📚', title: '책 읽기', detail: '16~19쪽', kind: 'weekly', days: [0, 1, 2, 3, 4, 5, 6], specialType: '', date: '' },
+          { id: 'mi_y2', childId: 'yujun', icon: '🔢', title: '수학 풀기', detail: '문제 2장', kind: 'weekly', days: [1, 2, 3, 4, 5], specialType: '', date: '' },
+          { id: 'mi_y3', childId: 'yujun', icon: '🔤', title: '영어 하기', detail: '20분', kind: 'weekly', days: [1, 2, 3, 4, 5], specialType: '', date: '' },
+          { id: 'mi_y4', childId: 'yujun', icon: '✍️', title: '한자 쓰기', detail: '1장', kind: 'weekly', days: [1, 2, 3, 4, 5], specialType: '', date: '' },
+          { id: 'mi_y5', childId: 'yujun', icon: '🏃', title: '줄넘기', detail: '200개', kind: 'weekly', days: [0, 1, 2, 3, 4, 5, 6], specialType: '', date: '' },
+          { id: 'mi_y6', childId: 'yujun', icon: '🎒', title: '내일 가방 챙기기', detail: '', kind: 'weekly', days: [0, 1, 2, 3, 4, 5, 6], specialType: '', date: '' },
+          { id: 'mi_s1', childId: 'seoyeong', icon: '🧸', title: '장난감 정리', detail: '', kind: 'weekly', days: [0, 1, 2, 3, 4, 5, 6], specialType: '', date: '' },
+          { id: 'mi_s2', childId: 'seoyeong', icon: '🦷', title: '양치하기', detail: '아침·저녁', kind: 'weekly', days: [0, 1, 2, 3, 4, 5, 6], specialType: '', date: '' },
+          { id: 'mi_s3', childId: 'seoyeong', icon: '📖', title: '그림책 읽기', detail: '1권', kind: 'weekly', days: [0, 1, 2, 3, 4, 5, 6], specialType: '', date: '' }
+        ]
+      };
+
+      function buildDefaultMissionBoard() {
+        return JSON.parse(JSON.stringify(DEFAULT_MISSION_BOARD));
+      }
+
+      function normalizeMissionBoard(raw) {
+        if (!raw || !Array.isArray(raw.children) || raw.children.length === 0 || !Array.isArray(raw.items)) return null;
+        const children = raw.children
+          .filter(c => c && c.id)
+          .map(c => ({
+            id: String(c.id),
+            name: c.name || '아이',
+            icon: c.icon || '🧒',
+            bg: c.bg || '#E2E8F0',
+            color: c.color || '#1E293B'
+          }));
+        if (children.length === 0) return null;
+        const ids = children.map(c => c.id);
+        const items = raw.items
+          .filter(i => i && i.id && i.childId && i.title && ids.includes(String(i.childId)))
+          .map(i => ({
+            id: String(i.id),
+            childId: String(i.childId),
+            icon: i.icon || '⭐',
+            title: String(i.title).slice(0, 40),
+            detail: i.detail ? String(i.detail).slice(0, 30) : '',
+            kind: i.kind === 'special' ? 'special' : 'weekly',
+            days: Array.isArray(i.days) ? i.days.map(Number).filter(d => d >= 0 && d <= 6) : [0, 1, 2, 3, 4, 5, 6],
+            specialType: i.kind === 'special' ? (i.specialType === 'date' ? 'date' : 'weekend') : '',
+            date: typeof i.date === 'string' ? i.date : ''
+          }));
+        return { version: 1, children, items };
+      }
+
+      // =========================================================
       // 2. 날짜 유틸 및 반복 일정 매칭
       // =========================================================
       function formatDateKey(date) {
@@ -1670,6 +2024,8 @@
             { id: 'e3', date: d5, startTime: '', endTime: '', member: 'family', title: '영화 보는 날', repeat: 'none', repeatUntil: '' }
           ],
           memos: [],
+          missionBoard: buildDefaultMissionBoard(),
+          missionChecks: {},
           fixedRoutines: DEFAULT_FIXED_ROUTINES.map(r => ({ ...r, items: r.items.map(i => ({ ...i })) })),
           specialRoutine: null,
           activeMission: {
@@ -1704,6 +2060,8 @@
             memberStatuses: parsed.memberStatuses || {},
             events: Array.isArray(parsed.events) ? parsed.events : [],
             memos: Array.isArray(parsed.memos) ? parsed.memos : [],
+            missionBoard: normalizeMissionBoard(parsed.missionBoard) || buildDefaultMissionBoard(),
+            missionChecks: parsed.missionChecks && typeof parsed.missionChecks === 'object' ? parsed.missionChecks : {},
             fixedRoutines: Array.isArray(parsed.fixedRoutines) && parsed.fixedRoutines.length > 0
               ? parsed.fixedRoutines
               : DEFAULT_FIXED_ROUTINES.map(r => ({ ...r, items: r.items.map(i => ({ ...i })) })),
@@ -1744,6 +2102,8 @@
               memberStatuses: state.memberStatuses,
               events: state.events,
               memos: state.memos,
+              missionBoard: state.missionBoard,
+              missionChecks: state.missionChecks || {},
               fixedRoutines: state.fixedRoutines,
               specialRoutine: state.specialRoutine || null,
               activeMission: state.activeMission || null,
@@ -1777,6 +2137,8 @@
             memberStatuses: data.memberStatuses || {},
             events: Array.isArray(data.events) ? data.events : [],
             memos: Array.isArray(data.memos) ? data.memos : [],
+            missionBoard: normalizeMissionBoard(data.missionBoard) || (state && state.missionBoard) || buildDefaultMissionBoard(),
+            missionChecks: data.missionChecks && typeof data.missionChecks === 'object' ? data.missionChecks : ((state && state.missionChecks) || {}),
             fixedRoutines: Array.isArray(data.fixedRoutines) && data.fixedRoutines.length > 0
               ? data.fixedRoutines
               : (state ? state.fixedRoutines : DEFAULT_FIXED_ROUTINES.map(r => ({ ...r, items: r.items.map(i => ({ ...i })) }))),
@@ -1785,6 +2147,13 @@
           };
           saveLocalOnly();
           renderAll();
+          if (!data.missionBoard) {
+            // 이 기기에서 기본 미션을 seed했다면 다른 기기와 같게 클라우드에도 올린다.
+            const seededBoard = state.missionBoard;
+            setTimeout(() => {
+              if (state.missionBoard === seededBoard) pushStateToCloud();
+            }, 200);
+          }
         } finally {
           isApplyingRemote = false;
         }
@@ -1860,6 +2229,9 @@
           overlay.classList.add('visible');
         } else {
           overlay.classList.remove('visible', 'peeking');
+        }
+        if (lastMissionDateKey && lastMissionDateKey !== formatDateKey(now)) {
+          renderHomeMissions();
         }
         updateMissionTimeline();
       }
@@ -2154,7 +2526,517 @@
       }
 
       // =========================================================
-      // 8. 구성원별 가족 메모
+      // 8. 🎯 유준·서영 오늘의 미션 (홈 대시보드 + ⚙️ 설정)
+      // =========================================================
+      let missionSettingsChildId = '';
+      let lastMissionDateKey = '';
+
+      function getMissionBoard() {
+        if (!normalizeMissionBoard(state.missionBoard)) {
+          state.missionBoard = buildDefaultMissionBoard();
+        }
+        return state.missionBoard;
+      }
+
+      function getMissionCheckSet(dateKey, childId) {
+        const day = state.missionChecks && state.missionChecks[dateKey];
+        const arr = day && Array.isArray(day[childId]) ? day[childId] : [];
+        return new Set(arr);
+      }
+
+      function missionAppliesOn(item, dateKey, dow) {
+        if (!item) return false;
+        if (item.kind === 'special') {
+          if (item.specialType === 'date') return item.date === dateKey;
+          return dow === 0 || dow === 6;
+        }
+        return Array.isArray(item.days) && item.days.includes(dow);
+      }
+
+      function missionRepeatLabel(item) {
+        if (item.kind === 'special') {
+          if (item.specialType === 'date') return `${item.date || '날짜 미정'} 특별`;
+          return '주말 특별';
+        }
+        const days = Array.isArray(item.days) ? item.days.slice().sort((a, b) => a - b) : [];
+        if (days.length >= 7) return '매일';
+        if (days.length === 5 && [1, 2, 3, 4, 5].every(d => days.includes(d))) return '평일';
+        if (days.length === 2 && days.includes(0) && days.includes(6)) return '주말';
+        if (days.length === 0) return '요일 미지정';
+        return days.map(d => WEEKDAYS_SHORT[d]).join('·');
+      }
+
+      function pruneMissionChecks() {
+        if (!state.missionChecks) return;
+        const cutoff = formatDateKey(addDays(new Date(), -180));
+        Object.keys(state.missionChecks).forEach(k => {
+          if (k < cutoff) delete state.missionChecks[k];
+        });
+      }
+
+      function toggleMissionItem(childId, itemId) {
+        const todayKey = formatDateKey(new Date());
+        if (!state.missionChecks) state.missionChecks = {};
+        if (!state.missionChecks[todayKey]) state.missionChecks[todayKey] = {};
+        const arr = Array.isArray(state.missionChecks[todayKey][childId]) ? state.missionChecks[todayKey][childId].slice() : [];
+        const idx = arr.indexOf(itemId);
+        if (idx >= 0) arr.splice(idx, 1);
+        else arr.push(itemId);
+        state.missionChecks[todayKey][childId] = arr;
+        pruneMissionChecks();
+        saveState();
+        renderHomeMissions();
+      }
+
+      function renderHomeMissions() {
+        const grid = document.getElementById('missionHomeGrid');
+        if (!grid) return;
+        const board = getMissionBoard();
+        const now = new Date();
+        const todayKey = formatDateKey(now);
+        const dow = now.getDay();
+        lastMissionDateKey = todayKey;
+
+        const dateLabel = document.getElementById('missionHomeDate');
+        if (dateLabel) dateLabel.textContent = `${now.getMonth() + 1}월 ${now.getDate()}일 ${WEEKDAYS_KO[dow]} 기준`;
+
+        grid.innerHTML = '';
+        board.children.forEach(child => {
+          const items = board.items.filter(it => it.childId === child.id && missionAppliesOn(it, todayKey, dow));
+          const checks = getMissionCheckSet(todayKey, child.id);
+          const doneCount = items.filter(it => checks.has(it.id)).length;
+
+          const panel = document.createElement('div');
+          panel.className = 'mission-child-panel';
+          panel.style.setProperty('--child-color', child.color || '#B45309');
+
+          const head = document.createElement('div');
+          head.className = 'mission-child-head';
+          const name = document.createElement('span');
+          name.className = 'mission-child-name';
+          name.textContent = `${child.icon} ${child.name}`;
+          const stat = document.createElement('span');
+          stat.className = 'mission-child-stat' + (items.length > 0 && doneCount === items.length ? ' complete' : '');
+          stat.textContent = items.length === 0
+            ? '오늘 미션 없음'
+            : (doneCount === items.length ? `★ ${doneCount} · 모두 완료 🎉` : `★ ${doneCount} · ${doneCount}/${items.length} 완료`);
+          head.appendChild(name);
+          head.appendChild(stat);
+          panel.appendChild(head);
+
+          const list = document.createElement('div');
+          list.className = 'mission-list';
+
+          if (items.length === 0) {
+            const empty = document.createElement('div');
+            empty.className = 'mission-empty';
+            empty.textContent = '오늘은 미션이 없어요. ⚙️ 미션 설정에서 추가해 보세요.';
+            list.appendChild(empty);
+          } else {
+            items.forEach(item => {
+              const done = checks.has(item.id);
+              const row = document.createElement('button');
+              row.type = 'button';
+              row.className = 'mission-row' + (done ? ' done' : '');
+              row.setAttribute('role', 'checkbox');
+              row.setAttribute('aria-checked', done ? 'true' : 'false');
+              row.title = `${item.title} ${done ? '완료 취소' : '완료 표시'}`;
+
+              const check = document.createElement('span');
+              check.className = 'm-check';
+              check.textContent = done ? '✓' : '';
+
+              const body = document.createElement('span');
+              body.className = 'm-body';
+              const title = document.createElement('span');
+              title.className = 'm-title';
+              title.textContent = `${item.icon || '⭐'} ${item.title}`;
+              body.appendChild(title);
+              if (item.detail) {
+                const detail = document.createElement('span');
+                detail.className = 'm-detail';
+                detail.textContent = item.detail;
+                body.appendChild(detail);
+              }
+
+              row.appendChild(check);
+              row.appendChild(body);
+
+              if (item.kind === 'special') {
+                const badge = document.createElement('span');
+                badge.className = 'm-special';
+                badge.textContent = item.specialType === 'date' ? '특별' : '주말';
+                row.appendChild(badge);
+              }
+
+              row.addEventListener('click', () => toggleMissionItem(child.id, item.id));
+              list.appendChild(row);
+            });
+          }
+          panel.appendChild(list);
+          grid.appendChild(panel);
+        });
+      }
+
+      function openMissionSettingsModal() {
+        const board = getMissionBoard();
+        if (!board.children.some(c => c.id === missionSettingsChildId)) {
+          missionSettingsChildId = board.children[0] ? board.children[0].id : '';
+        }
+        renderMissionSettingsView();
+      }
+
+      function renderMissionSettingsView() {
+        const board = getMissionBoard();
+        if (!board.children.some(c => c.id === missionSettingsChildId)) {
+          missionSettingsChildId = board.children[0] ? board.children[0].id : '';
+        }
+        const child = board.children.find(c => c.id === missionSettingsChildId);
+
+        const wrap = document.createElement('div');
+        wrap.style.cssText = 'display:flex;flex-direction:column;gap:12px;';
+
+        const tabs = document.createElement('div');
+        tabs.className = 'mission-child-tabs';
+        board.children.forEach(c => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `mission-tab-btn${c.id === missionSettingsChildId ? ' active' : ''}`;
+          btn.textContent = `${c.icon} ${c.name}`;
+          btn.addEventListener('click', () => {
+            missionSettingsChildId = c.id;
+            renderMissionSettingsView();
+          });
+          tabs.appendChild(btn);
+        });
+        wrap.appendChild(tabs);
+
+        const hint = document.createElement('div');
+        hint.style.cssText = 'font-size:0.78rem;font-weight:700;color:#64748B;line-height:1.4;';
+        hint.textContent = '주간 반복 미션은 정한 요일에, 특별 미션은 주말이나 지정한 날짜에만 홈 화면에 나타나요. 바꾸면 바로 저장되어 다른 기기에도 반영됩니다.';
+        wrap.appendChild(hint);
+
+        const childItems = board.items.filter(i => i.childId === missionSettingsChildId);
+        wrap.appendChild(buildMissionSettingsGroup('📅 주간 반복 미션', childItems.filter(i => i.kind !== 'special'), 'weekly'));
+        wrap.appendChild(buildMissionSettingsGroup('⭐ 특별 미션 (주말 · 특정 날짜)', childItems.filter(i => i.kind === 'special'), 'special'));
+
+        openModalCustom(`⚙️ ${child ? child.name : ''} 미션 설정`, wrap, [
+          { label: '닫기', onClick: closeModal }
+        ], { wide: true });
+      }
+
+      function buildMissionSettingsGroup(title, items, kind) {
+        const group = document.createElement('div');
+        group.className = 'mission-settings-group';
+
+        const head = document.createElement('div');
+        head.className = 'mission-settings-group-head';
+        const label = document.createElement('div');
+        label.className = 'mission-settings-group-title';
+        label.textContent = `${title} · ${items.length}개`;
+        const addBtn = document.createElement('button');
+        addBtn.type = 'button';
+        addBtn.className = 'small-btn primary';
+        addBtn.textContent = kind === 'special' ? '+ 특별 미션 추가' : '+ 주간 미션 추가';
+        addBtn.addEventListener('click', () => openMissionEditor(missionSettingsChildId, '', kind));
+        head.appendChild(label);
+        head.appendChild(addBtn);
+        group.appendChild(head);
+
+        if (items.length === 0) {
+          const empty = document.createElement('div');
+          empty.style.cssText = 'font-size:0.8rem;font-weight:700;color:#94A3B8;padding:6px 2px;';
+          empty.textContent = '아직 등록된 미션이 없어요.';
+          group.appendChild(empty);
+          return group;
+        }
+
+        items.forEach(item => {
+          const row = document.createElement('div');
+          row.className = 'mission-edit-row';
+
+          const icon = document.createElement('span');
+          icon.style.fontSize = '1.2rem';
+          icon.textContent = item.icon || '⭐';
+
+          const main = document.createElement('div');
+          main.className = 'mission-edit-main';
+          const t = document.createElement('span');
+          t.className = 'mission-edit-title';
+          t.textContent = item.title + (item.detail ? ` · ${item.detail}` : '');
+          const meta = document.createElement('span');
+          meta.className = 'mission-edit-meta';
+          meta.textContent = missionRepeatLabel(item);
+          main.appendChild(t);
+          main.appendChild(meta);
+
+          const edit = document.createElement('button');
+          edit.type = 'button';
+          edit.className = 'small-btn';
+          edit.textContent = '수정';
+          edit.addEventListener('click', () => openMissionEditor(item.childId, item.id));
+
+          const del = document.createElement('button');
+          del.type = 'button';
+          del.className = 'small-btn danger';
+          del.textContent = '삭제';
+          del.addEventListener('click', () => {
+            state.missionBoard.items = getMissionBoard().items.filter(i => i.id !== item.id);
+            Object.keys(state.missionChecks || {}).forEach(dateKey => {
+              const day = state.missionChecks[dateKey];
+              if (!day) return;
+              Object.keys(day).forEach(cid => {
+                if (Array.isArray(day[cid])) day[cid] = day[cid].filter(x => x !== item.id);
+              });
+            });
+            saveState();
+            renderHomeMissions();
+            renderMissionSettingsView();
+          });
+
+          row.appendChild(icon);
+          row.appendChild(main);
+          row.appendChild(edit);
+          row.appendChild(del);
+          group.appendChild(row);
+        });
+
+        return group;
+      }
+
+      function openMissionEditor(childId, itemId, presetKind) {
+        const board = getMissionBoard();
+        const child = board.children.find(c => c.id === childId) || board.children[0];
+        if (!child) return;
+        const existing = itemId ? board.items.find(i => i.id === itemId && i.childId === child.id) : null;
+
+        const draft = existing ? {
+          id: existing.id,
+          icon: existing.icon || '⭐',
+          title: existing.title || '',
+          detail: existing.detail || '',
+          kind: existing.kind === 'special' ? 'special' : 'weekly',
+          days: Array.isArray(existing.days) ? existing.days.slice() : [0, 1, 2, 3, 4, 5, 6],
+          specialType: existing.specialType === 'date' ? 'date' : 'weekend',
+          date: existing.date || formatDateKey(addDays(new Date(), 1))
+        } : {
+          id: `mi_${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`,
+          icon: '⭐',
+          title: '',
+          detail: '',
+          kind: presetKind === 'special' ? 'special' : 'weekly',
+          days: [0, 1, 2, 3, 4, 5, 6],
+          specialType: 'weekend',
+          date: formatDateKey(addDays(new Date(), 1))
+        };
+
+        const wrap = document.createElement('div');
+        wrap.style.cssText = 'display:flex;flex-direction:column;gap:10px;';
+
+        // 1) 아이콘 미리보기 + 미션 이름
+        const titleRow = document.createElement('div');
+        titleRow.style.cssText = 'display:flex;gap:8px;align-items:center;';
+        const preview = document.createElement('div');
+        preview.className = 'mission-icon-preview';
+        preview.textContent = draft.icon;
+        const titleInput = document.createElement('input');
+        titleInput.className = 'modal-input';
+        titleInput.placeholder = '미션 이름 (예: 책 읽기)';
+        titleInput.maxLength = 30;
+        titleInput.value = draft.title;
+        titleInput.addEventListener('input', () => { draft.title = titleInput.value; });
+        titleRow.appendChild(preview);
+        titleRow.appendChild(titleInput);
+        wrap.appendChild(titleRow);
+
+        // 2) 부가설명 / 분량
+        const detailInput = document.createElement('input');
+        detailInput.className = 'modal-input';
+        detailInput.placeholder = '부가설명·분량 (선택, 예: 16~19쪽)';
+        detailInput.maxLength = 24;
+        detailInput.value = draft.detail;
+        detailInput.addEventListener('input', () => { draft.detail = detailInput.value; });
+        wrap.appendChild(detailInput);
+
+        // 3) 아이콘 고르기
+        const iconLbl = document.createElement('div');
+        iconLbl.className = 'mission-form-label';
+        iconLbl.textContent = '아이콘 고르기';
+        wrap.appendChild(iconLbl);
+        const picker = buildActivityIconPicker(draft.icon, (ic) => {
+          draft.icon = ic;
+          preview.textContent = ic;
+          picker.querySelectorAll('.icon-pick-btn').forEach(b => {
+            b.classList.toggle('selected', b.textContent === ic);
+          });
+        });
+        wrap.appendChild(picker);
+
+        // 4) 종류: 주간 반복 / 특별 미션
+        const kindLbl = document.createElement('div');
+        kindLbl.className = 'mission-form-label';
+        kindLbl.textContent = '미션 종류';
+        wrap.appendChild(kindLbl);
+        const kindRow = document.createElement('div');
+        kindRow.className = 'mission-form-row';
+        const weeklyKindBtn = document.createElement('button');
+        weeklyKindBtn.type = 'button';
+        weeklyKindBtn.className = 'mission-seg-btn';
+        weeklyKindBtn.textContent = '📅 주간 반복';
+        const specialKindBtn = document.createElement('button');
+        specialKindBtn.type = 'button';
+        specialKindBtn.className = 'mission-seg-btn';
+        specialKindBtn.textContent = '⭐ 특별 미션';
+        kindRow.appendChild(weeklyKindBtn);
+        kindRow.appendChild(specialKindBtn);
+        wrap.appendChild(kindRow);
+
+        // 5) 주간 반복: 프리셋 + 요일 토글
+        const weeklySection = document.createElement('div');
+        weeklySection.style.cssText = 'display:flex;flex-direction:column;gap:6px;';
+        const presetRow = document.createElement('div');
+        presetRow.className = 'mission-form-row';
+        const presets = [
+          { label: '매일', days: [0, 1, 2, 3, 4, 5, 6] },
+          { label: '평일', days: [1, 2, 3, 4, 5] },
+          { label: '주말', days: [0, 6] }
+        ];
+        const daysRow = document.createElement('div');
+        daysRow.className = 'mission-form-row';
+        const dayChips = [];
+
+        function syncDayChips() {
+          dayChips.forEach((chip, d) => chip.classList.toggle('active', draft.days.includes(d)));
+          presetBtns.forEach(pb => {
+            const same = pb.days.length === draft.days.length && pb.days.every(d => draft.days.includes(d));
+            pb.el.classList.toggle('active', same);
+          });
+        }
+
+        const presetBtns = presets.map(p => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'mission-seg-btn';
+          b.textContent = p.label;
+          b.addEventListener('click', () => {
+            draft.days = p.days.slice();
+            syncDayChips();
+          });
+          presetRow.appendChild(b);
+          return { el: b, days: p.days };
+        });
+
+        WEEKDAYS_SHORT.forEach((label, d) => {
+          const chip = document.createElement('button');
+          chip.type = 'button';
+          chip.className = 'mission-day-chip';
+          chip.textContent = label;
+          chip.title = WEEKDAYS_KO[d];
+          chip.addEventListener('click', () => {
+            const idx = draft.days.indexOf(d);
+            if (idx >= 0) draft.days.splice(idx, 1);
+            else draft.days.push(d);
+            syncDayChips();
+          });
+          dayChips.push(chip);
+          daysRow.appendChild(chip);
+        });
+        weeklySection.appendChild(presetRow);
+        weeklySection.appendChild(daysRow);
+        wrap.appendChild(weeklySection);
+
+        // 6) 특별 미션: 주말 / 특정 날짜
+        const specialSection = document.createElement('div');
+        specialSection.style.cssText = 'display:flex;flex-direction:column;gap:6px;';
+        const specialRow = document.createElement('div');
+        specialRow.className = 'mission-form-row';
+        const weekendBtn = document.createElement('button');
+        weekendBtn.type = 'button';
+        weekendBtn.className = 'mission-seg-btn';
+        weekendBtn.textContent = '🗓️ 주말마다';
+        const dateBtn = document.createElement('button');
+        dateBtn.type = 'button';
+        dateBtn.className = 'mission-seg-btn';
+        dateBtn.textContent = '📌 특정 날짜';
+        const dateInput = document.createElement('input');
+        dateInput.type = 'date';
+        dateInput.className = 'modal-input';
+        dateInput.style.maxWidth = '190px';
+        dateInput.value = draft.date || formatDateKey(addDays(new Date(), 1));
+        dateInput.addEventListener('change', () => { draft.date = dateInput.value; });
+        specialRow.appendChild(weekendBtn);
+        specialRow.appendChild(dateBtn);
+        specialRow.appendChild(dateInput);
+        specialSection.appendChild(specialRow);
+        wrap.appendChild(specialSection);
+
+        const warn = document.createElement('div');
+        warn.style.cssText = 'font-size:0.8rem;font-weight:800;color:#DC2626;min-height:1em;';
+        wrap.appendChild(warn);
+
+        function syncKindUi() {
+          const isWeekly = draft.kind === 'weekly';
+          weeklyKindBtn.classList.toggle('active', isWeekly);
+          specialKindBtn.classList.toggle('active', !isWeekly);
+          weeklySection.style.display = isWeekly ? 'flex' : 'none';
+          specialSection.style.display = isWeekly ? 'none' : 'flex';
+          weekendBtn.classList.toggle('active', !isWeekly && draft.specialType === 'weekend');
+          dateBtn.classList.toggle('active', !isWeekly && draft.specialType === 'date');
+          dateInput.style.display = (!isWeekly && draft.specialType === 'date') ? 'block' : 'none';
+          syncDayChips();
+        }
+
+        weeklyKindBtn.addEventListener('click', () => { draft.kind = 'weekly'; warn.textContent = ''; syncKindUi(); });
+        specialKindBtn.addEventListener('click', () => { draft.kind = 'special'; warn.textContent = ''; syncKindUi(); });
+        weekendBtn.addEventListener('click', () => { draft.specialType = 'weekend'; syncKindUi(); });
+        dateBtn.addEventListener('click', () => { draft.specialType = 'date'; syncKindUi(); });
+        syncKindUi();
+
+        const footer = [];
+        footer.push({ label: '← 미션 목록', onClick: renderMissionSettingsView });
+        footer.push({
+          label: existing ? '수정 저장' : '미션 추가',
+          variant: 'primary',
+          onClick: () => {
+            const title = draft.title.trim();
+            if (!title) {
+              warn.textContent = '미션 이름을 입력해 주세요.';
+              return;
+            }
+            if (draft.kind === 'weekly' && draft.days.length === 0) {
+              warn.textContent = '반복할 요일을 하나 이상 골라 주세요.';
+              return;
+            }
+            if (draft.kind === 'special' && draft.specialType === 'date' && !draft.date) {
+              warn.textContent = '특별 미션 날짜를 골라 주세요.';
+              return;
+            }
+            const saved = {
+              id: draft.id,
+              childId: child.id,
+              icon: draft.icon || '⭐',
+              title: title.slice(0, 40),
+              detail: draft.detail.trim().slice(0, 30),
+              kind: draft.kind,
+              days: draft.kind === 'weekly' ? draft.days.slice().sort((a, b) => a - b) : [],
+              specialType: draft.kind === 'special' ? draft.specialType : '',
+              date: draft.kind === 'special' && draft.specialType === 'date' ? draft.date : ''
+            };
+            const idx = board.items.findIndex(i => i.id === saved.id);
+            if (idx >= 0) board.items[idx] = saved;
+            else board.items.push(saved);
+            saveState();
+            renderHomeMissions();
+            renderMissionSettingsView();
+          }
+        });
+        footer.push({ label: '취소', onClick: closeModal });
+
+        openModalCustom(`${existing ? '✏️ 미션 수정' : '➕ 새 미션'} · ${child.name}`, wrap, footer, { wide: true });
+      }
+
+      // =========================================================
+      // 8-B. 구성원별 가족 메모
       // =========================================================
       function renderMemoTabs() {
         const tabs = document.getElementById('memoMemberTabs');
@@ -2248,8 +3130,10 @@
       // =========================================================
       // 10. 통합 모달 핸들러 (구성원 추가/수정, 반복 일정, 메모)
       // =========================================================
-      function openModalCustom(title, bodyEl, footerButtons) {
+      function openModalCustom(title, bodyEl, footerButtons, opts) {
         document.getElementById('modalTitle').textContent = title;
+        const box = document.getElementById('modalBox');
+        if (box) box.classList.toggle('wide', !!(opts && opts.wide));
         const body = document.getElementById('modalBody');
         body.innerHTML = '';
         if (typeof bodyEl === 'string') body.innerHTML = bodyEl;
@@ -2272,6 +3156,8 @@
 
       function closeModal() {
         document.getElementById('modalBackdrop').classList.remove('open');
+        const box = document.getElementById('modalBox');
+        if (box) box.classList.remove('wide');
       }
 
       // 구성원 추가·수정·삭제 및 상태 스티커 편집 모달
@@ -3400,6 +4286,7 @@
         renderMemberFilters();
         renderCalendar();
         renderFamilyStatuses();
+        renderHomeMissions();
         renderMemoTabs();
         renderMemos();
         if (isMissionViewOpen) renderMissionView();
@@ -3487,6 +4374,7 @@
         });
         document.getElementById('openAddEventBtn').addEventListener('click', () => openEventAddModal());
         document.getElementById('openMemberManageBtn').addEventListener('click', () => openMemberManageModal());
+        document.getElementById('openMissionSettingsBtn').addEventListener('click', openMissionSettingsModal);
         document.getElementById('openAddMemoBtn').addEventListener('click', openMemoModal);
 
         document.getElementById('toggleMissionViewBtn').addEventListener('click', () => {
