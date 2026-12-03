@@ -693,9 +693,18 @@
     .mission-week-bar {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 6px;
+      gap: 5px 6px;
       margin-bottom: 6px;
       flex-shrink: 0;
+    }
+
+    .mission-week-cap {
+      grid-column: 1 / -1;
+      font-size: 0.68rem;
+      font-weight: 800;
+      color: var(--ink-muted);
+      margin-bottom: -2px;
+      line-height: 1.1;
     }
 
     .week-stat {
@@ -2891,6 +2900,10 @@
         if (!bar) return;
         const board = getMissionBoard();
         bar.innerHTML = '';
+        const cap = document.createElement('div');
+        cap.className = 'mission-week-cap';
+        cap.textContent = '📆 이번 주 달성률 · 모은 별  (눌러서 날짜별 보기)';
+        bar.appendChild(cap);
         board.children.forEach(child => {
           const stats = computeMissionWeekStats(child.id);
           const btn = document.createElement('button');
@@ -3006,7 +3019,8 @@
           stat.className = 'wdr-stat';
           if (day.total === 0) stat.textContent = '미션 없음';
           else if (day.isFuture) stat.textContent = `예정 ${day.total}개`;
-          else stat.textContent = `${day.done}/${day.total} 완료${day.done === day.total ? ' 🎉' : ''}`;
+          else stat.textContent = `${day.done}/${day.total} 완료`;
+          if (!day.isFuture && day.total > 0 && day.done === day.total) stat.style.color = '#15803D';
 
           row.appendChild(nameEl);
           row.appendChild(bar);
